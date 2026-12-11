@@ -42,7 +42,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-modave-border/80 bg-[#FFF9F5]/90 backdrop-blur-md">
       {/* Subtle Atelier Top Announcement */}
       <div className="bg-[#252124] px-4 py-1.5 text-center text-[11px] tracking-[0.18em] uppercase text-[#F7EFE7]">
-        Complimentary Express Delivery on Orders Over $150 • Experience Live Virtual Try-On
+        Complimentary Express Delivery on Orders Over ₹13,875 • Experience Live Virtual Try-On
       </div>
 
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">

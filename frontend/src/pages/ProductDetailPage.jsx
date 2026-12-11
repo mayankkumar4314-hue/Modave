@@ -402,7 +402,7 @@ export default function ProductDetailPage() {
             )}
             <div className="flex items-center gap-2.5">
               <Truck className="h-4 w-4 shrink-0 text-modave-rose" />
-              <span>Complimentary shipping over $150 • Cash on Delivery available</span>
+              <span>Complimentary shipping over ₹13,875 • Cash on Delivery available</span>
             </div>
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-4 w-4 shrink-0 text-modave-rose" />

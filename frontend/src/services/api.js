@@ -8,6 +8,8 @@ const api = axios.create({
 });
 
 export const TOKEN_KEY = "modave_access_token";
+// Catalogue prices are stored in USD; show their INR equivalent in the UI.
+export const USD_TO_INR_RATE = 92.5;
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);
@@ -33,12 +35,12 @@ api.interceptors.response.use(
 
 export function formatCurrency(amount) {
   const num = Number(amount || 0);
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(num);
+  }).format(num * USD_TO_INR_RATE);
 }
 
 export function extractApiError(err, fallback = "Something went wrong. Please try again.") {

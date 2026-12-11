@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import api from "../services/api";
+import api, { USD_TO_INR_RATE } from "../services/api";
 import ProductCard from "../components/ProductCard";
 
 const CATEGORY_TABS = [
@@ -14,9 +14,9 @@ const CATEGORY_TABS = [
 
 const PRICE_PRESETS = [
   { id: "all", label: "All Prices", min: undefined, max: undefined },
-  { id: "under100", label: "Under $100", min: 0, max: 100 },
-  { id: "100to200", label: "$100 – $200", min: 100, max: 200 },
-  { id: "over200", label: "$200+", min: 200, max: undefined },
+  { id: "under5000", label: "Under ₹5,000", min: 0, max: 5000 / USD_TO_INR_RATE },
+  { id: "5000to15000", label: "₹5,000 – ₹15,000", min: 5000 / USD_TO_INR_RATE, max: 15000 / USD_TO_INR_RATE },
+  { id: "over15000", label: "₹15,000+", min: 15000 / USD_TO_INR_RATE, max: undefined },
 ];
 
 export default function ShopPage() {
