@@ -1,0 +1,53 @@
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE || "",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+export const TOKEN_KEY = "modave_access_token";
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      const hadToken = Boolean(localStorage.getItem(TOKEN_KEY));
+      if (hadToken && !error.config?.url?.includes("/api/auth/login")) {
+        localStorage.removeItem(TOKEN_KEY);
+        window.dispatchEvent(new Event("modave:auth-expired"));
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+export function formatCurrency(amount) {
+  const num = Number(amount || 0);
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(num);
+}
+
+export function extractApiError(err, fallback = "Something went wrong. Please try again.") {
+  const detail = err?.response?.data?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail.length > 0) {
+    return detail.map((d) => d.msg || String(d)).join(" ");
+  }
+  return err?.message || fallback;
+}
+
+export default api;
