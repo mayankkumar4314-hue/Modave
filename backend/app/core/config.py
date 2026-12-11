@@ -25,7 +25,7 @@ class Settings:
         origin.strip()
         for origin in os.getenv(
             "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,https://modave.onrender.com",
+            "http://localhost:5173,http://127.0.0.1:5173,https://modave-1.onrender.com",
         ).split(",")
         if origin.strip()
     ]
