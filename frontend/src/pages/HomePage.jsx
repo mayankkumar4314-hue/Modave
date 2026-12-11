@@ -9,7 +9,7 @@ import {
   Sparkles,
   Wand2,
 } from "lucide-react";
-import api from "../services/api";
+import api, { resolveMediaUrl } from "../services/api";
 import ProductCard from "../components/ProductCard";
 import OutfitCard from "../components/OutfitCard";
 
@@ -48,7 +48,7 @@ export default function HomePage() {
       <section className="relative h-[82vh] min-h-[540px] max-h-[860px] w-full overflow-hidden bg-[#252124]">
         {!videoFailed ? (
           <video
-            src="/media/video/fasionwalk.mp4"
+            src={resolveMediaUrl("/media/video/fasionwalk.mp4")}
             autoPlay
             muted
             loop
@@ -58,7 +58,7 @@ export default function HomePage() {
           />
         ) : (
           <img
-            src="/media/images/ac30d75310b6cd28927b140dc882b00e.jpg"
+            src={resolveMediaUrl("/media/images/ac30d75310b6cd28927b140dc882b00e.jpg")}
             alt="MODAVÉ Editorial Runway"
             className="h-full w-full object-cover object-center opacity-75"
           />
@@ -137,7 +137,7 @@ export default function HomePage() {
               className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-modave-border bg-modave-cream shadow-card"
             >
               <img
-                src={cat.image_url}
+                src={resolveMediaUrl(cat.image_url)}
                 alt={cat.name}
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
@@ -291,14 +291,14 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-4 lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-white bg-white p-2 shadow-card">
                 <img
-                  src="/media/images/84a15f3e93a3bb3eba313c703c1d356b.jpg"
+                  src={resolveMediaUrl("/media/images/84a15f3e93a3bb3eba313c703c1d356b.jpg")}
                   alt="Curated Bow Outfit Preview"
                   className="aspect-[3/4] w-full rounded-xl object-cover"
                 />
               </div>
               <div className="mt-6 overflow-hidden rounded-2xl border border-white bg-white p-2 shadow-card">
                 <img
-                  src="/media/images/58f923e31ce3ecad2d6d544a7244331f.jpg"
+                  src={resolveMediaUrl("/media/images/58f923e31ce3ecad2d6d544a7244331f.jpg")}
                   alt="Moto Jacket Look"
                   className="aspect-[3/4] w-full rounded-xl object-cover"
                 />

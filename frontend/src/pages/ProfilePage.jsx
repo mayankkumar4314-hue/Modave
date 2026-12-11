@@ -8,7 +8,7 @@ import {
   Save,
   User,
 } from "lucide-react";
-import api, { extractApiError, formatCurrency } from "../services/api";
+import api, { extractApiError, formatCurrency, resolveMediaUrl } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -353,7 +353,7 @@ export default function ProfilePage() {
                   {ord.items.map((it) => (
                     <div key={it.id} className="flex items-center gap-2 text-xs text-modave-muted">
                       <img
-                        src={it.product_image}
+                        src={resolveMediaUrl(it.product_image)}
                         alt={it.product_name}
                         className="h-10 w-8 rounded object-cover"
                       />

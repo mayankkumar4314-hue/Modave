@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AlertCircle, CheckCircle2, Lock, Truck } from "lucide-react";
-import api, { extractApiError, formatCurrency } from "../services/api";
+import api, { extractApiError, formatCurrency, resolveMediaUrl } from "../services/api";
 import { useCart } from "../context/CartContext";
 
 export default function CheckoutPage() {
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
                   className="flex items-center gap-3 border-b border-modave-border/60 pb-3"
                 >
                   <img
-                    src={item.product_image}
+                    src={resolveMediaUrl(item.product_image)}
                     alt={item.product_name}
                     className="h-16 w-12 shrink-0 rounded-lg object-cover"
                   />

@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE || "").replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE || "",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -10,6 +12,13 @@ const api = axios.create({
 export const TOKEN_KEY = "modave_access_token";
 // Catalogue prices are stored in USD; show their INR equivalent in the UI.
 export const USD_TO_INR_RATE = 92.5;
+
+export function resolveMediaUrl(path) {
+  if (!path || /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(path) || path.startsWith("data:")) {
+    return path;
+  }
+  return `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+}
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);

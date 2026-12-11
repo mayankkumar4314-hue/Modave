@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
-import { formatCurrency } from "../services/api";
+import { formatCurrency, resolveMediaUrl } from "../services/api";
 
 export default function CartPage() {
   const navigate = useNavigate();
@@ -99,7 +99,7 @@ export default function CartPage() {
                   className="h-32 w-24 shrink-0 overflow-hidden rounded-xl bg-[#FCF8F4]"
                 >
                   <img
-                    src={item.product_image}
+                    src={resolveMediaUrl(item.product_image)}
                     alt={item.product_name}
                     className="h-full w-full object-cover"
                   />

@@ -7,7 +7,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from "lucide-react";
-import api, { extractApiError, formatCurrency } from "../services/api";
+import api, { extractApiError, formatCurrency, resolveMediaUrl } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
@@ -128,7 +128,7 @@ export default function OutfitDetailPage() {
         <div className="lg:col-span-5">
           <div className="sticky top-24 overflow-hidden rounded-3xl border border-modave-border bg-white shadow-atelier">
             <img
-              src={outfit.image_url}
+              src={resolveMediaUrl(outfit.image_url)}
               alt={outfit.name}
               className="aspect-[3/4] w-full object-cover object-center"
             />
@@ -220,7 +220,7 @@ export default function OutfitDetailPage() {
                       className="h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-[#FCF8F4]"
                     >
                       <img
-                        src={p.primary_image}
+                        src={resolveMediaUrl(p.primary_image)}
                         alt={p.name}
                         className="h-full w-full object-cover"
                       />

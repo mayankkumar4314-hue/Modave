@@ -12,7 +12,7 @@ import {
   Sparkles,
   Truck,
 } from "lucide-react";
-import api, { extractApiError, formatCurrency } from "../services/api";
+import api, { extractApiError, formatCurrency, resolveMediaUrl } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -170,7 +170,7 @@ export default function ProductDetailPage() {
         <div className="lg:col-span-6">
           <div className="overflow-hidden rounded-3xl border border-modave-border bg-white shadow-card">
             <img
-              src={activeImage || product.primary_image}
+              src={resolveMediaUrl(activeImage || product.primary_image)}
               alt={product.name}
               className="aspect-[3/4] w-full object-cover object-center"
             />
@@ -190,7 +190,7 @@ export default function ProductDetailPage() {
                   }`}
                 >
                   <img
-                    src={imgUrl}
+                    src={resolveMediaUrl(imgUrl)}
                     alt={`${product.name} view ${idx + 1}`}
                     className="h-full w-full object-cover"
                   />

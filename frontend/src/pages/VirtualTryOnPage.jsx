@@ -17,7 +17,7 @@ import {
   Wand2,
   X,
 } from "lucide-react";
-import api, { formatCurrency } from "../services/api";
+import api, { formatCurrency, resolveMediaUrl } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
@@ -184,7 +184,7 @@ export default function VirtualTryOnPage() {
     img.onload = () => {
       entry.loaded = true;
     };
-    img.src = url;
+    img.src = resolveMediaUrl(url);
     return null;
   }, []);
 
@@ -948,7 +948,7 @@ export default function VirtualTryOnPage() {
                       }`}
                     >
                       <img
-                        src={outfit.image_url}
+                        src={resolveMediaUrl(outfit.image_url)}
                         alt={outfit.name}
                         className="h-20 w-16 shrink-0 rounded-xl object-cover"
                       />
@@ -985,7 +985,7 @@ export default function VirtualTryOnPage() {
                       }`}
                     >
                       <img
-                        src={p.primary_image}
+                        src={resolveMediaUrl(p.primary_image)}
                         alt={p.name}
                         className="h-18 w-14 shrink-0 rounded-xl object-cover"
                       />

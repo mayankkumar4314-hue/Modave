@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CheckCircle2, MapPin, Package, Truck } from "lucide-react";
-import api, { formatCurrency } from "../services/api";
+import api, { formatCurrency, resolveMediaUrl } from "../services/api";
 
 export default function OrderConfirmationPage() {
   const { orderId } = useParams();
@@ -94,7 +94,7 @@ export default function OrderConfirmationPage() {
             {order.items.map((item) => (
               <div key={item.id} className="flex items-center gap-4 py-3">
                 <img
-                  src={item.product_image}
+                  src={resolveMediaUrl(item.product_image)}
                   alt={item.product_name}
                   className="h-16 w-12 rounded-lg object-cover"
                 />

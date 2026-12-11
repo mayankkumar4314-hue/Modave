@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Camera, Layers, ShoppingBag, Sparkles } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
-import { formatCurrency } from "../services/api";
+import { formatCurrency, resolveMediaUrl } from "../services/api";
 
 export default function OutfitCard({ outfit }) {
   const navigate = useNavigate();
@@ -34,7 +34,7 @@ export default function OutfitCard({ outfit }) {
         className="relative aspect-[3/4] w-full overflow-hidden bg-[#FCF8F4]"
       >
         <img
-          src={outfit.image_url}
+          src={resolveMediaUrl(outfit.image_url)}
           alt={outfit.name}
           loading="lazy"
           className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"

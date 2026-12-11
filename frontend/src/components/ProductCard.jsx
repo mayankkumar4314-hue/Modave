@@ -4,7 +4,7 @@ import { Camera, Heart, ShoppingBag } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
-import { formatCurrency } from "../services/api";
+import { formatCurrency, resolveMediaUrl } from "../services/api";
 
 export default function ProductCard({ product }) {
   const navigate = useNavigate();
@@ -60,7 +60,7 @@ export default function ProductCard({ product }) {
         className="relative aspect-[3/4] w-full overflow-hidden bg-[#FCF8F4]"
       >
         <img
-          src={product.primary_image}
+          src={resolveMediaUrl(product.primary_image)}
           alt={product.name}
           loading="lazy"
           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
