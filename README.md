@@ -8,6 +8,30 @@ MODAVÉ is a full-stack B2C luxury fashion e-commerce MVP built with **React + V
 
 ---
 
+## Live Demo
+
+[Try MODAVÉ Virtual Try-On](https://modave-1.onrender.com/try-on)
+
+## Demo Screenshots
+
+### Homepage
+
+![MODAVÉ homepage hero](screenshots/homepage-hero.png)
+
+### Shop by Category
+
+![MODAVÉ shop categories](screenshots/shop-categories.png)
+
+### Virtual Try-On Studio
+
+![MODAVÉ virtual try-on studio](screenshots/virtual-try-on-studio.png)
+
+### Layered Outfit Preview
+
+![MODAVÉ layered outfit virtual try-on](screenshots/virtual-try-on-layered.png)
+
+---
+
 ## Technology Stack
 
 - **Frontend:** React 18, JavaScript, Vite, Tailwind CSS, React Router v7, Axios, Lucide React, Framer Motion, `@mediapipe/tasks-vision`
